@@ -1,0 +1,655 @@
+<title>BrightSmile Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+
+<style>
+/* ── ICON SYSTEM ─────────────────────────────────────────── */
+.ms {
+  font-family: 'Material Symbols Outlined';
+  font-size: inherit;
+  line-height: 1;
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+.ms-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ── TOKENS ──────────────────────────────────────────────── */
+:root {
+  --bg-page:     #FAF8F5;
+  --bg-surface:  #FFFFFF;
+  --bg-subtle:   #F0EBE1;
+  --bg-inverse:  #2C5F5A;
+  --brand:       #2C5F5A;
+  --brand-hover: #1F4541;
+  --brand-light: #E8F2F1;
+  --taupe:       #8B7355;
+  --text-primary:   #1A1A1A;
+  --text-secondary: #3D3D3D;
+  --text-muted:     #6B6B6B;
+  --text-inverse:   #FFFFFF;
+  --border:      #E8E3DA;
+  --border-strong: #D9D3C8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-hover: 0 8px 20px rgba(44,95,90,.15);
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 9999px;
+  --dur: 300ms; --ease: cubic-bezier(.4,0,.2,1); --ease-out: cubic-bezier(0,0,.2,1);
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page:#111512; --bg-surface:#1C2220; --bg-subtle:#242C29;
+    --text-primary:#F0EDE8; --text-secondary:#C8C4BC; --text-muted:#8A8680;
+    --border:#2E3532; --border-strong:#3A4240;
+  }
+}
+:root[data-theme="dark"] {
+  --bg-page:#111512; --bg-surface:#1C2220; --bg-subtle:#242C29;
+  --text-primary:#F0EDE8; --text-secondary:#C8C4BC; --text-muted:#8A8680;
+  --border:#2E3532; --border-strong:#3A4240;
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-page);color:var(--text-primary);font-family:var(--font-body);font-size:18px;line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:1160px;margin-inline:auto;padding-inline:24px}
+
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,64px);font-weight:600}
+h2{font-size:clamp(26px,3.5vw,44px);font-weight:600}
+p{color:var(--text-secondary)}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-body);font-size:16px;font-weight:600;
+  padding:13px 26px;border-radius:var(--radius-md);
+  border:none;cursor:pointer;white-space:nowrap;
+  transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-hover);box-shadow:0 4px 16px rgba(44,95,90,.3)}
+.btn-outline{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn-outline:hover{background:var(--brand-light)}
+.btn-white{background:#fff;color:var(--brand)}
+.btn-white:hover{background:var(--brand-light)}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg-page);border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:32px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:20px;font-weight:600;color:var(--text-primary);flex-shrink:0}
+.nav-logo-icon{width:36px;height:36px;background:var(--brand);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:15px;font-weight:500;color:var(--text-secondary);position:relative;padding-block:4px;transition:color var(--dur) var(--ease)}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--brand);transition:width var(--dur) var(--ease)}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-phone{font-size:14px;font-weight:500;color:var(--text-muted);display:flex;align-items:center;gap:5px}
+.nav-phone .ms{font-size:16px;color:var(--brand)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle .ms{font-size:24px;color:var(--text-primary)}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero{padding-block:92px 76px;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--brand);margin-bottom:20px}
+.hero-eyebrow span{width:32px;height:1.5px;background:var(--brand);display:block}
+.hero-sub{font-size:18px;color:var(--text-secondary);line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-note{font-size:13px;color:var(--text-muted);margin-top:16px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.hero-note .ms{font-size:15px;color:var(--brand)}
+
+.hero-visual{position:relative;aspect-ratio:4/5;border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-subtle);box-shadow:var(--shadow-md)}
+.hero-visual svg{width:100%;height:100%}
+.hero-badge{
+  position:absolute;bottom:24px;left:24px;
+  background:var(--bg-surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:13px 16px;
+  display:flex;align-items:center;gap:11px;
+  box-shadow:var(--shadow-md);
+}
+.hero-badge-icon{width:38px;height:38px;background:var(--brand);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:18px}
+.hero-badge-text strong{font-size:14px;font-weight:600;color:var(--text-primary);display:block;line-height:1.3}
+.hero-badge-text span{font-size:12px;color:var(--text-muted)}
+
+/* ── TRUST STRIP ─────────────────────────────────────────── */
+.trust-strip{background:var(--bg-subtle);border-block:1px solid var(--border);padding-block:20px}
+.trust-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 36px}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--text-secondary);white-space:nowrap}
+.trust-item .ms{font-size:17px;color:var(--brand)}
+.trust-stars{display:flex;gap:1px;color:#C97C00}
+.trust-stars .ms{font-size:15px}
+.trust-divider{width:1px;height:18px;background:var(--border-strong);flex-shrink:0}
+.ins-logos{display:flex;gap:8px}
+.ins-pill{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px 9px;font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:.04em}
+
+/* ── SECTIONS ────────────────────────────────────────────── */
+.section{padding-block:100px}
+.section-head{margin-bottom:52px}
+.section-head-center{text-align:center}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:12px}
+.section-title{color:var(--text-primary);margin-bottom:14px}
+.section-sub{font-size:18px;color:var(--text-muted);max-width:540px}
+.section-sub-center{margin-inline:auto}
+
+/* ── SERVICES ────────────────────────────────────────────── */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);cursor:pointer}
+.service-card:hover{border-color:var(--brand);box-shadow:var(--shadow-hover)}
+.s-icon{width:48px;height:48px;background:var(--brand-light);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--brand);font-size:24px}
+.s-title{font-size:17px;font-weight:600;margin-bottom:8px;color:var(--text-primary);font-family:var(--font-body)}
+.s-desc{font-size:15px;line-height:1.65;color:var(--text-muted)}
+
+/* ── DIFFERENTIATORS ─────────────────────────────────────── */
+.diff-bg{background:var(--bg-subtle)}
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.diff-item{display:flex;flex-direction:column;gap:14px}
+.diff-icon{width:52px;height:52px;border:1.5px solid var(--border-strong);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--brand);font-size:26px}
+.diff-title{font-size:19px;font-weight:600;color:var(--text-primary);font-family:var(--font-body)}
+.diff-desc{font-size:16px;color:var(--text-muted);line-height:1.7}
+
+/* ── TESTIMONIALS ────────────────────────────────────────── */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.t-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;display:flex;flex-direction:column;gap:14px}
+.t-stars{display:flex;gap:2px;color:#C97C00}
+.t-stars .ms{font-size:16px}
+.t-quote{font-family:var(--font-head);font-style:italic;font-size:17px;line-height:1.6;color:var(--text-primary);flex-grow:1}
+.t-author{display:flex;align-items:center;gap:11px;padding-top:14px;border-top:1px solid var(--border)}
+.t-avatar{width:38px;height:38px;border-radius:50%;background:var(--brand-light);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--brand);flex-shrink:0;font-family:var(--font-body)}
+.t-name{font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.3;font-family:var(--font-body)}
+.t-src{font-size:12px;color:var(--text-muted)}
+
+/* ── DOCTOR ──────────────────────────────────────────────── */
+.doctor-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.doctor-photo{aspect-ratio:4/5;border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-subtle);box-shadow:var(--shadow-md)}
+.doctor-photo svg{width:100%;height:100%}
+.doctor-content{display:flex;flex-direction:column;gap:22px}
+.doctor-name{color:var(--text-primary)}
+.doctor-quote{font-family:var(--font-head);font-style:italic;font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--brand);padding-left:18px;border-left:3px solid var(--brand)}
+.doctor-bio{font-size:16px;line-height:1.8;color:var(--text-muted)}
+.cred-row{display:flex;flex-wrap:wrap;gap:10px}
+.cred-pill{background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius-full);padding:6px 13px;font-size:12px;font-weight:600;color:var(--text-secondary);display:flex;align-items:center;gap:6px;font-family:var(--font-body)}
+.cred-pill .ms{font-size:15px;color:var(--brand)}
+
+/* ── CTA BANNER ──────────────────────────────────────────── */
+.cta-banner{background:var(--bg-inverse);padding-block:96px}
+.cta-banner-inner{text-align:center}
+.cta-eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px;font-family:var(--font-body)}
+.cta-banner h2{color:#fff;margin-bottom:14px}
+.cta-banner p{font-size:18px;color:rgba(255,255,255,.72);max-width:460px;margin-inline:auto;margin-bottom:36px;line-height:1.65}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.cta-phone{font-size:15px;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:5px}
+.cta-phone a{color:rgba(255,255,255,.9);font-weight:500}
+.cta-phone .ms{font-size:16px;color:rgba(255,255,255,.45)}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+.footer{background:var(--bg-subtle);border-top:1px solid var(--border);padding-block:52px 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.footer-desc{font-size:15px;color:var(--text-muted);line-height:1.7;margin-top:12px;max-width:280px}
+.footer-tagline{font-family:var(--font-head);font-style:italic;font-size:14px;color:var(--taupe);margin-top:14px}
+.footer-col h4{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--text-primary);margin-bottom:14px;font-family:var(--font-body)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col ul li a{font-size:15px;color:var(--text-muted);transition:color var(--dur) var(--ease)}
+.footer-col ul li a:hover{color:var(--text-primary)}
+.fc-item{display:flex;align-items:flex-start;gap:7px;font-size:15px;color:var(--text-muted);margin-bottom:9px}
+.fc-item .ms{font-size:17px;color:var(--brand);margin-top:2px;flex-shrink:0}
+.footer-bottom{padding-top:22px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-copy{font-size:13px;color:var(--text-muted)}
+.footer-copy em{color:var(--taupe);font-style:italic;font-family:var(--font-head)}
+.footer-legal{display:flex;gap:18px}
+.footer-legal a{font-size:13px;color:var(--text-muted);transition:color var(--dur) var(--ease)}
+.footer-legal a:hover{color:var(--text-primary)}
+
+/* ── SCROLL REVEAL ───────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:80ms}.d2{transition-delay:160ms}.d3{transition-delay:240ms}
+.d4{transition-delay:320ms}.d5{transition-delay:400ms}.d6{transition-delay:480ms}
+
+/* ── MOBILE NAV ──────────────────────────────────────────── */
+.mob-nav{display:none;position:fixed;inset:0;z-index:200}
+.mob-nav.open{display:flex}
+.mob-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.mob-drawer{position:relative;background:var(--bg-page);width:min(310px,85vw);height:100%;padding:24px;display:flex;flex-direction:column;gap:0;box-shadow:4px 0 24px rgba(0,0,0,.12)}
+.mob-close{background:none;border:none;cursor:pointer;padding:4px;align-self:flex-end;margin-bottom:8px;color:var(--text-primary);font-size:24px;display:flex}
+.mob-drawer a{font-size:17px;font-weight:500;color:var(--text-secondary);padding:14px 0;border-bottom:1px solid var(--border);display:block}
+.mob-drawer .btn{margin-top:16px;width:100%;justify-content:center}
+
+/* ── MODAL ───────────────────────────────────────────────── */
+#booking-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:24px}
+.modal-box{background:var(--bg-surface);border-radius:var(--radius-xl);padding:36px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:22px;display:flex;padding:4px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+label.fl{font-size:13px;font-weight:600;color:var(--text-secondary);font-family:var(--font-body)}
+.fi{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius-md);background:var(--bg-page);color:var(--text-primary);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color var(--dur) var(--ease);appearance:none}
+.fi:focus{border-color:var(--brand)}
+textarea.fi{resize:vertical;min-height:80px}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .hero-visual{max-width:380px;margin-inline:auto}
+  .hero-sub{max-width:100%}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .diff-grid{grid-template-columns:1fr;gap:36px}
+  .t-grid{grid-template-columns:1fr}
+  .doctor-inner{grid-template-columns:1fr;gap:44px}
+  .doctor-photo{max-width:380px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .nav-links,.nav-phone{display:none}
+  .nav-toggle{display:flex}
+}
+@media(max-width:560px){
+  .section{padding-block:68px}
+  .hero{padding-block:60px 52px}
+  .services-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .trust-inner{gap:14px 20px}
+  .trust-divider{display:none}
+  .form-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon"><span class="ms">dentistry</span></div>
+        BrightSmile
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="nav-phone"><span class="ms">phone</span>(512) 555-0123</span>
+        <a href="#book" class="btn btn-primary" style="font-size:14px;padding:10px 20px;">Book Appointment</a>
+        <button class="nav-toggle" onclick="openMob()" aria-label="Open menu"><span class="ms">menu</span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow"><span></span>Accepting New Patients</div>
+        <h1 style="margin-bottom:22px;">Finally, a dentist you'll actually look forward to seeing.</h1>
+        <p class="hero-sub">General, cosmetic &amp; family dentistry in Austin, TX. We treat the anxiety first, the teeth second.</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-primary">Book Your First Visit <span class="ms">arrow_forward</span></a>
+          <a href="#services" class="btn btn-outline">See Our Services</a>
+        </div>
+        <p class="hero-note">
+          <span class="ms">check_circle</span> No insurance needed &nbsp;·&nbsp;
+          <span class="ms">check_circle</span> Easy online booking &nbsp;·&nbsp;
+          <span class="ms">check_circle</span> Same-day emergencies
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=85"
+          alt="Dentist and patient in warm conversation at BrightSmile Dental"
+          style="width:100%;height:100%;object-fit:cover;object-position:center top;"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172d9b4?auto=format&fit=crop&w=800&q=85'">
+        <div class="hero-badge">
+          <div class="hero-badge-icon"><span class="ms ms-fill">star</span></div>
+          <div class="hero-badge-text">
+            <strong>4.9 · 340 Reviews</strong>
+            <span>Sample reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <div class="trust-stars">
+          <span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span>
+        </div>
+        <strong>4.9</strong> Sample rating
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <span class="ms">verified_user</span> Insurance:
+        <div class="ins-logos">
+          <span class="ins-pill">Delta</span><span class="ins-pill">Cigna</span><span class="ins-pill">Aetna</span><span class="ins-pill">MetLife</span>
+        </div>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="ms">person_add</span> Accepting New Patients</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="ms">bolt</span> Same-Day Emergencies</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <div class="eyebrow">What We Offer</div>
+      <h2 class="section-title">Everything your smile needs,<br>under one roof.</h2>
+      <p class="section-sub section-sub-center">From routine checkups to complete smile transformations — all in one comfortable space.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="s-icon"><span class="ms">dentistry</span></div>
+        <div class="s-title">General Dentistry</div>
+        <p class="s-desc">Cleanings, fillings, crowns, and the preventive care that keeps your smile healthy year-round. Judgment-free, always.</p>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="s-icon"><span class="ms">auto_awesome</span></div>
+        <div class="s-title">Cosmetic Dentistry</div>
+        <p class="s-desc">Whitening, veneers, and bonding to give you the smile you've always wanted — and the confidence to show it off.</p>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="s-icon"><span class="ms">straighten</span></div>
+        <div class="s-title">Orthodontics</div>
+        <p class="s-desc">Straight teeth for kids, teens, and adults. Invisalign and traditional braces — free consultation included.</p>
+      </div>
+      <div class="service-card reveal d3">
+        <div class="s-icon"><span class="ms">sentiment_very_satisfied</span></div>
+        <div class="s-title">Pediatric Dentistry</div>
+        <p class="s-desc">Gentle, fun care for little smiles from their very first tooth through their teen years. Kids love coming here.</p>
+      </div>
+      <div class="service-card reveal d4">
+        <div class="s-icon"><span class="ms">anchor</span></div>
+        <div class="s-title">Dental Implants</div>
+        <p class="s-desc">Permanent, natural-looking replacements that feel and function just like real teeth. Built to last a lifetime.</p>
+      </div>
+      <div class="service-card reveal d5">
+        <div class="s-icon"><span class="ms">medical_services</span></div>
+        <div class="s-title">Emergency Care</div>
+        <p class="s-desc">Toothache? Broken tooth? Call us. We have same-day appointments for dental emergencies — don't wait in pain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATORS -->
+<section class="section diff-bg">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2 class="section-title">Dentistry that feels different.</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-item reveal">
+        <div class="diff-icon"><span class="ms">schedule</span></div>
+        <div class="diff-title">Flexible Hours</div>
+        <p class="diff-desc">Early mornings, evenings, and Saturdays — because life doesn't stop for dentist appointments. We work around your schedule, not the other way.</p>
+      </div>
+      <div class="diff-item reveal d1">
+        <div class="diff-icon"><span class="ms">credit_card</span></div>
+        <div class="diff-title">No Surprise Bills</div>
+        <p class="diff-desc">We walk you through every cost before we begin — always. No hidden fees, no fine print. You decide what you're comfortable with.</p>
+      </div>
+      <div class="diff-item reveal d2">
+        <div class="diff-icon"><span class="ms">favorite</span></div>
+        <div class="diff-title">Anxiety-Friendly Care</div>
+        <p class="diff-desc">We know dental anxiety is real. Our whole team moves at your pace, explains everything clearly, and never rushes you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <div class="eyebrow">Patient Stories</div>
+      <h2 class="section-title">What our patients say.</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-stars"><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span></div>
+        <p class="t-quote">"I hadn't been to a dentist in 4 years because of anxiety. From the moment I walked in, everything felt different. I actually booked my next visit before leaving."</p>
+        <div class="t-author"><div class="t-avatar">SM</div><div><div class="t-name">Sarah M.</div><div class="t-src">Austin, TX · Sample review</div></div></div>
+      </div>
+      <div class="t-card reveal d1">
+        <div class="t-stars"><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span></div>
+        <p class="t-quote">"Booking online took 90 seconds. The office is beautiful, the team is warm, and they were upfront about every cost from minute one. Zero surprises on the bill."</p>
+        <div class="t-author"><div class="t-avatar">JT</div><div><div class="t-name">James T.</div><div class="t-src">Cedar Park, TX · Sample review</div></div></div>
+      </div>
+      <div class="t-card reveal d2">
+        <div class="t-stars"><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span><span class="ms ms-fill">star</span></div>
+        <p class="t-quote">"My kids ask when they can go back to the dentist. That pretty much says everything you need to know about this place."</p>
+        <div class="t-author"><div class="t-avatar">ML</div><div><div class="t-name">Maria L.</div><div class="t-src">Round Rock, TX · Sample review</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="section diff-bg" id="about">
+  <div class="container">
+    <div class="doctor-inner">
+      <div class="doctor-photo reveal">
+        <img
+          src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=85"
+          alt="Dr. Emily Chen, DDS — Lead Dentist at BrightSmile Dental"
+          style="width:100%;height:100%;object-fit:cover;object-position:center top;"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=85'">
+      </div>
+      <div class="doctor-content reveal d1">
+        <div class="eyebrow">Meet Your Dentist</div>
+        <h2 class="doctor-name">Dr. Emily Chen, DDS</h2>
+        <p class="doctor-quote">"I became a dentist because I wanted to change how people feel about going to the dentist — not just fix teeth."</p>
+        <p class="doctor-bio">Dr. Chen graduated from UT Health San Antonio School of Dentistry and spent three years in community dental clinics before founding BrightSmile. She built this practice on one belief: everyone deserves a dentist they actually trust. When she's not in the office, you'll find her hiking Barton Creek Greenbelt or perfecting her breakfast taco recipe.</p>
+        <div class="cred-row">
+          <span class="cred-pill"><span class="ms">school</span> UT Health San Antonio, DDS</span>
+          <span class="cred-pill"><span class="ms">military_tech</span> ADA Member</span>
+          <span class="cred-pill"><span class="ms">location_on</span> Austin, TX</span>
+        </div>
+        <a href="#book" class="btn btn-primary" style="align-self:flex-start;margin-top:6px;">Book With Dr. Chen <span class="ms">arrow_forward</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="book">
+  <div class="container">
+    <div class="cta-banner-inner reveal">
+      <div class="cta-eyebrow">Easy Online Booking</div>
+      <h2>Ready to meet your new dentist?</h2>
+      <p>New patients welcome. Most insurance accepted.<br>Takes 2 minutes — confirmation sent instantly.</p>
+      <div class="cta-actions">
+        <button class="btn btn-white" onclick="openBooking()">Book Your Appointment <span class="ms">arrow_forward</span></button>
+      </div>
+      <p class="cta-phone" style="margin-top:18px;justify-content:center;">
+        <span class="ms">phone</span> Prefer to call? &nbsp;<a href="tel:5125550123">(512) 555-0123</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon"><span class="ms">dentistry</span></div>
+          BrightSmile
+        </a>
+        <p class="footer-desc">Modern, anxiety-friendly dental care for families in Austin, TX. Everyone deserves a dentist they actually trust.</p>
+        <p class="footer-tagline">Your smile. Our purpose.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">General Dentistry</a></li>
+          <li><a href="#services">Cosmetic Dentistry</a></li>
+          <li><a href="#services">Orthodontics</a></li>
+          <li><a href="#services">Pediatric</a></li>
+          <li><a href="#services">Dental Implants</a></li>
+          <li><a href="#services">Emergency Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Dr. Chen</a></li>
+          <li><a href="#book" onclick="openBooking()">Book Appointment</a></li>
+          <li><a href="#reviews">Patient Reviews</a></li>
+          <li><a href="#contact">Insurance Info</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <div class="fc-item"><span class="ms">location_on</span><span>4820 W Braker Ln, Suite 200<br>Austin, TX 78759</span></div>
+        <div class="fc-item"><span class="ms">phone</span><a href="tel:5125550123" style="color:var(--text-muted)">(512) 555-0123</a></div>
+        <div class="fc-item"><span class="ms">schedule</span><span>Mon–Fri 8am–6pm<br>Sat 9am–2pm</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 BrightSmile Dental · <em>Demo site — illustrative content</em></div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div id="booking-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBooking()"><span class="ms">close</span></button>
+    <div class="eyebrow" style="margin-bottom:6px;">Request Appointment</div>
+    <h3 style="font-family:var(--font-head);font-size:26px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">Book your visit</h3>
+    <p style="font-size:15px;color:var(--text-muted);margin-bottom:26px;">Takes 2 minutes. We'll confirm within 1 business hour.</p>
+    <form id="book-form" onsubmit="submitBooking(event)" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="fl" for="b-fn">First Name</label>
+          <input class="fi" id="b-fn" type="text" placeholder="Emily" required>
+        </div>
+        <div class="form-group">
+          <label class="fl" for="b-ln">Last Name</label>
+          <input class="fi" id="b-ln" type="text" placeholder="Chen" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="fl" for="b-em">Email</label>
+        <input class="fi" id="b-em" type="email" placeholder="you@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="fl" for="b-svc">What brings you in?</label>
+        <select class="fi" id="b-svc" required>
+          <option value="" disabled selected>Select a service</option>
+          <option>General Cleaning &amp; Exam</option>
+          <option>Cosmetic Consultation</option>
+          <option>Orthodontics (Free Consult)</option>
+          <option>Pediatric Dentistry</option>
+          <option>Dental Implants Consultation</option>
+          <option>Emergency / Toothache</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="fl" for="b-notes">Anything we should know? <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+        <textarea class="fi" id="b-notes" rows="3" placeholder="Dental anxiety, insurance, specific concerns..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="justify-content:center;margin-top:4px;">Request Appointment <span class="ms">arrow_forward</span></button>
+      <p style="font-size:13px;color:var(--text-muted);text-align:center;display:flex;align-items:center;justify-content:center;gap:5px;">
+        <span class="ms" style="font-size:15px;color:var(--brand)">lock</span>
+        No credit card required · Confirmed within 1 business hour
+      </p>
+    </form>
+    <div id="book-success" hidden style="text-align:center;padding:20px 0;">
+      <div style="width:60px;height:60px;background:var(--brand-light);border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--brand);">
+        <span class="ms ms-fill">check_circle</span>
+      </div>
+      <h3 style="font-family:var(--font-head);font-size:22px;color:var(--text-primary);margin-bottom:8px;">You're all set!</h3>
+      <p style="font-size:15px;color:var(--text-muted);">We'll confirm your appointment within 1 business hour. Check your inbox for a confirmation email.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mob-nav">
+  <div class="mob-backdrop" onclick="closeMob()"></div>
+  <div class="mob-drawer">
+    <button class="mob-close" onclick="closeMob()"><span class="ms">close</span></button>
+    <a href="#services" onclick="closeMob()">Services</a>
+    <a href="#about" onclick="closeMob()">About</a>
+    <a href="#reviews" onclick="closeMob()">Reviews</a>
+    <a href="#contact" onclick="closeMob()">Contact</a>
+    <a href="tel:5125550123" style="display:flex;align-items:center;gap:6px;"><span class="ms" style="color:var(--brand)">phone</span>(512) 555-0123</a>
+    <a href="#book" class="btn btn-primary" onclick="closeMob();openBooking()">Book Appointment</a>
+  </div>
+</div>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(
+  entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Booking modal
+const modal = document.getElementById('booking-modal');
+function openBooking() {
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeBooking() {
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+function submitBooking(e) {
+  e.preventDefault();
+  document.getElementById('book-form').hidden = true;
+  document.getElementById('book-success').hidden = false;
+  setTimeout(closeBooking, 3200);
+}
+modal.addEventListener('click', e => { if(e.target === modal) closeBooking(); });
+
+// Mobile nav
+function openMob()  { document.getElementById('mob-nav').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMob() { document.getElementById('mob-nav').classList.remove('open'); document.body.style.overflow=''; }
+
+// Intercept all #book links
+document.querySelectorAll('a[href="#book"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); openBooking(); });
+});
+</script><div style="position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:6px 10px;border-radius:6px;pointer-events:none">Concept demo · fictional business, reviews and figures</div><style>html,body{overflow-x:clip}</style>
